@@ -24,4 +24,72 @@ Complex dependencies can be established by introducing more random variables and
 
 # DuBio representation
 
+There are two user defined types in the `pgbdd` extension of DuBio:
 
+- `dictionary`: this type maintains a list of all variables, its alternatives, and their probabilities. It has a constructor function accepting a string argument: a sequence of _variable_=_number_:_probability_ triples separated by semi-colons `;`. For example, `'same=1:0.8;same=2:0.2; src=1:0.6;src=2:0.4'` is an acceptable specification for the random variables, alternatives, and probabilities of the person example above.
+- `Bdd`: this type represents a sentence. The "Bdd" stands for "Binary Decision Diagram" (BDD), which is a DAG representation of the truth table of a propositional formula. Equivalent sentences have the same BDD. The BDD concept makes it possible to efficiently store and manipulate the sentences. It has a constructor function accepting a string argument: a propositional formula with the _variable_=_number_ alternatives as atoms and the logical connectives `&` for _and_, `|` for or, and `not`. The sentences in the examples above are acceptable for the constructor by just replacing 'and' by `&` and 'or' by `|`.
+
+The _dictionary_ is recommended to be stored in a table of its own, for example,
+
+```sql
+-- create the main dictionary table
+CREATE TABLE _dict (name varchar(20), dict dictionary);
+-- create the 'mydict' dictionary
+INSERT INTO _dict(name,dict) VALUES ('mydict',dictionary(''));
+```
+
+New variables can be added by updating the dictionary, for example,
+
+```sql
+UPDATE _dict
+SET dict=add(dict,'same=1:0.8;same=2:0.2; src=1:0.6;src=2:0.4')
+WHERE name='mydict';
+```
+
+The sentences are recommended to be stored as an additional attribute `_sentence` in a table, for example,
+
+```sql
+DROP TABLE IF EXISTS person CASCADE;
+CREATE TABLE person (
+    id integer,
+    firstname text,
+    lastname text,
+    _sentence Bdd
+);
+```
+
+Actual sentences can then be inserted with the data itself, for example,
+
+```sql
+INSERT INTO person
+VALUES (1,'john','smith',Bdd('(same=1 and src=1) or same=2')),
+       (1,'jon','smith',Bdd('same=1 and src=2')),
+       (2,'jon','smith',Bdd('same=2'));
+```
+
+# Display of DuBio values
+
+The dictionary is displayed as a summary with statistics on how many random variables and alternatives are in it, for example,
+
+```sql
+SELECT * FROM _dict;
+```
+
+will be displayed as
+
+| name | dict |
+| --- | --- |
+| mydict | [Dictionary(#vars=10, #values=23)] |
+
+If you really want to see everything that is in the dictionary, you can use the `print` function, for example,
+
+```sql
+SELECT name, print(dict) FROM _dict;
+```
+
+| name | dict |
+| --- | --- |
+| mydict | same=1:0.800000; same=2:0.200000; 
+|        | src=1:0.600000; src=2:0.400000; |
+
+The sentences, i.e., the BDD values, are displayed as 
