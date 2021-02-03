@@ -1,5 +1,6 @@
-| **Getting started** |
+| Menu |
 | --- |
+| **Getting started** |
 | Installation instructions |
 | **User Manual** |
 | [What does probabilistic data look like in DuBio](Probabilitic-data-in-Dubio) |
