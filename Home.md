@@ -12,7 +12,7 @@ A good place to start learning about what a probabilistic database is and what i
 
 * [What does probabilistic data look like in DuBio](Probabilitic-data-in-Dubio)
 * [Querying probabilistic data with DuBio](Querying-probabilistic-data-with-DuBio)
-* Conditioning: Updating information on uncertainty in DuBio
+* [Conditioning: Updating information on uncertainty in DuBio](Conditioning:-Updating-information-on-uncertainty-in-DuBio)
  
 # Reference Manual
 
