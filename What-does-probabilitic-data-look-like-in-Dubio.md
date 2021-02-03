@@ -87,9 +87,23 @@ If you really want to see everything that is in the dictionary, you can use the 
 SELECT name, print(dict) FROM _dict;
 ```
 
+will be displayed as
+
 | name | dict |
 | --- | --- |
 | mydict | same=1:0.800000; same=2:0.200000; 
 |        | src=1:0.600000; src=2:0.400000; |
 
-The sentences, i.e., the BDD values, are displayed as 
+The sentences, i.e., the BDD values, are displayed with the same strings as they are constructed, for example,
+
+```sql
+SELECT * FROM person;
+```
+
+will be displayed as
+
+| id | firstname | lastname | _sentence |
+| --- | --- | --- | --- |
+| 1 | 'john' | 'smith' | Bdd((same=1 and src=1) or same=2) | 
+| 1 | 'jon' | 'smith' | Bdd(same=1 and src=2) | 
+| 2 | 'jon' | 'smith' | Bdd(same=2) |
