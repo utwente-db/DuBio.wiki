@@ -57,7 +57,7 @@ A final important aspect of querying probabilistic data, is to compute probabili
 
 ```sql
 SELECT order.orderid, order.amount, prob(d.dict, order._sentence & person._sentence) AS probability
-FROM person JOIN order ON (person.id = order.id), dictionary d
+FROM person JOIN order ON (person.id = order.id), _dict d
 WHERE d.name = 'mydict'
 ```
 
