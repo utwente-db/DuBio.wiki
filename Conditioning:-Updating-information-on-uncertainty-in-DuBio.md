@@ -24,6 +24,8 @@ WHERE name = 'mydict'
 
 Note that there may still be sentences in the database that refer to these random variables and alternatives. We also need to update them, so that they no longer refer to them. We can do that by taking the _and_ with the remaining sole alternative or by taking the _and not_ with the eliminated alternative. Since the BDD operators as well as updating rows are relatively expensive, it may be useful to only update those rows that actually contain the random variable.
 
+**DEPRICATED**: queries below are not valid anymore; TODO: adaptation of the queries to using the `contains` and `restrict` functions.
+
 ```sql
 UPDATE person
 SET _sentence = _sentence & Bdd('same=1')
